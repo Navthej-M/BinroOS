@@ -6,7 +6,7 @@ ENTRY(_start)
 SECTIONS
 {
     /* Loading the kernel in the higher-half address space which is the standard for 64-bit OS */
-    . = 0XFFFFFFFF80000000;
+    . = 0xFFFFFFFF80000000;
 
     .text : {
         *(.text .text.*)

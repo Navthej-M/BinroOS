@@ -28,6 +28,8 @@ DRIVER_LIB  := $(LIBS)/drivers.a
 
 LIMINE_CONF := $(CONFIG_DIR)/limine/limine.conf
 BOCHS_CONF  := $(CONFIG_DIR)/bochs/bochsrc.ini
+BOCHS_CONFIG_GAMESCOPE       := gamescope
+BOCHS_CONFIG_GAMESCOPE_FLAGS := -f -w 1024 -h 768 -W 1920 -H 1080 -S stretch -F nearest
 
 #
 # Debug
@@ -124,7 +126,7 @@ emulate-qemu: $(TARGET_ISO)
 	$(EMU_QEMU) $(QEMU_FLAGS)
 
 emulate-bochs:
-	$(EMU_BOCHS) $(BOCHS_FLAGS)
+	$(BOCHS_CONFIG_GAMESCOPE) $(BOCHS_CONFIG_GAMESCOPE_FLAGS) -- env SDL_VIDEODRIVER=x11 $(EMU_BOCHS) $(BOCHS_FLAGS)
 
 clean:
 	rm -rf $(BUILD_DIR) $(IMG_DIR) $(LIBS)
